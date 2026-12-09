@@ -8,6 +8,7 @@ import diferenciaisImg from './assets/images/sports_nutrition_flatlay_1796668999
 import modalidadePresencialImg from './assets/images/consultation_space_detail_1796668998855.jpg';
 import modalidadeOnlineImg from './assets/images/modalidade_online_editorial_1796674477885.jpg';
 import localizacaoAmbienteImg from './assets/images/localizacao_ambiente_ilustrativo_1796674478036.jpg';
+import retratoYajairaImg from './assets/images/retrato-yajaira-correa-site.jpg';
 
 export type SectionKey =
   | 'presentation'
@@ -64,188 +65,154 @@ export interface SiteConfig {
       monogram: string;
       descriptor: string;
     };
-    colors: {
-      warmWhite: string;
-      deepGreen: string;
-      supportSand: string;
-      darkText: string;
-      lightGreen: string;
-    };
-    fonts: {
-      serif: string;
-      sans: string;
-    };
   };
+  nav: NavItemConfig[];
   hero: {
     identification: string;
     headline: string;
     subheadline: string;
-    primaryCta: {
-      label: string;
-      href: string;
-    };
-    secondaryCta: {
-      label: string;
-      href: string;
-    };
-    videos: {
-      enabled: boolean;
-      concept: string;
-      desktop: HeroVideoSource;
-      mobile: HeroVideoSource;
-    };
+    ctaPrimaryLabel: string;
+    ctaSecondaryLabel: string;
+    trustItems: string[];
     covers: {
       desktopSrc: string;
-      desktopAlt: string;
       mobileSrc: string;
-      mobileAlt: string;
+      objectPosition: string;
     };
-    framing: {
-      desktopObjectPosition: string;
-      mobileObjectPosition: string;
+    videos?: {
+      enabled: boolean;
+      desktop?: HeroVideoSource;
+      mobile?: HeroVideoSource;
     };
   };
-  content: {
-    areas: {
-      eyebrow: string;
+  areas: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Array<{
+      id: string;
       title: string;
-      subtitle: string;
-      items: Array<{
-        id: string;
-        number: string;
-        title: string;
-        shortDescription: string;
-        details: string;
-        focusPoints: string[];
-        image: {
-          src: string;
-          alt: string;
-          objectPosition: string;
-        };
-      }>;
-    };
-    steps: {
-      eyebrow: string;
+      description: string;
+      bullets: string[];
+      image: string;
+      imageAlt: string;
+    }>;
+  };
+  steps: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Array<{
       title: string;
-      subtitle: string;
-      items: Array<{
-        step: string;
-        title: string;
-        description: string;
-      }>;
-    };
-    differentials: {
-      eyebrow: string;
+      description: string;
+    }>;
+  };
+  differentials: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    image: string;
+    imageAlt: string;
+    items: Array<{
       title: string;
-      subtitle: string;
-      image: {
-        src: string;
-        alt: string;
-        objectPosition: string;
-      };
-      items: Array<{
-        number: string;
-        title: string;
-        description: string;
-      }>;
-    };
-    modalities: {
-      eyebrow: string;
+      description: string;
+    }>;
+  };
+  modalities: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Array<{
+      id: 'presencial' | 'online';
+      enabled: boolean;
       title: string;
-      subtitle: string;
-      items: Array<{
-        id: 'presencial' | 'online';
-        enabled: boolean;
-        label: string;
-        title: string;
-        description: string;
-        ctaLabel: string;
-        image: {
-          src: string;
-          alt: string;
-          objectPosition: string;
-        };
-      }>;
+      description: string;
+      image: string;
+      imageAlt: string;
+    }>;
+  };
+  plans: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    priceNote: string;
+    items: Array<{
+      id: string;
+      name: string;
+      price: string;
+      priceNote?: string;
+      monthlyEquivalent?: string;
+      badge?: string;
+      features: string[];
+    }>;
+  };
+  testimonials: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Array<{
+      quote: string;
+      name: string;
+      tag: string;
+    }>;
+  };
+  preContact: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    stepTitles: string[];
+    stepLabels: string[];
+    objectives: string[];
+    modalityOptions: string[];
+    periodOptions: string[];
+    formLabels: {
+      name: string;
+      whatsapp: string;
+      notes: string;
     };
-    plans: {
-      eyebrow: string;
-      title: string;
-      subtitle: string;
-      illustrativeNote: string;
-      featureCatalog: Array<{
-        id: string;
-        label: string;
-      }>;
-      items: Array<{
-        id: string;
-        name: string;
-        purpose: string;
-        price: string;
-        priceNote: string;
-        description: string;
-        highlight?: boolean;
-        includedFeatureIds: string[];
-        ctaLabel: string;
-      }>;
-    };
-    testimonials: {
-      eyebrow: string;
-      title: string;
-      subtitle: string;
-      items: Array<{
-        id: string;
-        author: string;
-        context: string;
-        quote: string;
-      }>;
-    };
-    preContact: {
-      eyebrow: string;
-      title: string;
-      subtitle: string;
-      stepTitles: [string, string, string];
-      objectives: string[];
-      modalityOptions: string[];
-      periodOptions: string[];
-      demoNotice: string;
-      labels: {
-        back: string;
-        next: string;
-        finish: string;
-        edit: string;
-        copy: string;
-        copied: string;
-        whatsapp: string;
-        nameLabel: string;
-        namePlaceholder: string;
-        notesLabel: string;
-        notesPlaceholder: string;
-        planPrefix: string;
-      };
-    };
-    faq: {
-      eyebrow: string;
-      title: string;
-      subtitle: string;
-      items: Array<{
-        question: string;
-        answer: string;
-      }>;
-    };
-    finalCta: {
-      eyebrow: string;
-      title: string;
-      subtitle: string;
-      ctaLabel: string;
-      href: string;
-    };
+    planPrefix: string;
+    objectivePrefix: string;
+    backLabel: string;
+    submitLabel: string;
+    note: string;
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Array<{
+      question: string;
+      answer: string;
+    }>;
+  };
+  location: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    image: string;
+    imageAlt: string;
+    addressConfirmed: boolean;
+    demoNotice: string;
+    mapUrl?: string;
+    info: Array<{
+      label: string;
+      value: string;
+    }>;
+  };
+  finalCta: {
+    heading: string;
+    subheading: string;
+    ctaLabel: string;
+  };
+  footer: {
+    contactSummary: string;
+    legal: string;
   };
   contact: {
     whatsapp: {
       number: string;
       display: string;
       defaultMessage: string;
-      baseUrl: string;
     };
     instagram: {
       handle: string;
@@ -257,584 +224,357 @@ export interface SiteConfig {
     };
     hours: string;
   };
-  location: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    addressConfirmed: boolean;
-    demoTitle: string;
-    demoSubtitle: string;
-    demoMapLabel: string;
-    clinicName: string;
-    address: {
-      street: string;
-      complement: string;
-      cityState: string;
-      zipCode: string;
-    };
-    reference: string;
-    image: {
-      src: string;
-      alt: string;
-      caption: string;
-    };
-    map: {
-      center: { lat: number; lng: number } | null;
-      zoom: number;
-      demoCenter: { lat: number; lng: number };
-      demoZoom: number;
-      mapId: string;
-    };
-    routeLinks: Array<{
-      id: 'google-maps' | 'waze';
-      label: string;
-      url: string;
-    }>;
-  };
   settings: {
     demoMode: boolean;
     demoNotice: string;
-    demoActionNotices: {
-      whatsapp: string;
-      instagram: string;
-      maps: string;
-    };
-    headerCtaLabel: string;
-    navigation: NavItemConfig[];
+    demoActionNotice: string;
     sections: Record<SectionKey, boolean>;
   };
 }
 
-export function buildWhatsAppUrl(rawNumber: string, message?: string): string {
-  const digits = rawNumber.replace(/\D/g, '');
-  if (!digits) return '';
-  const base = `https://wa.me/${digits}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
-}
-
 export const siteConfig: SiteConfig = {
   professional: {
-    name: 'Marina Duarte',
-    shortName: 'Marina Duarte',
-    title: 'Nutricionista Clínica e Esportiva',
-    registration: '',
-    cityTag: 'Atendimento Presencial e Online',
+    name: 'Yajaira Correa',
+    shortName: 'Yajaira Correa',
+    title: 'Nutricionista da SOP e SOMP',
+    registration: 'CRN2 16855',
+    cityTag: 'Atendimento Online',
     bio: {
-      eyebrow: 'Apresentação',
-      heading: 'Conheça Marina Duarte',
-      lead: 'Um olhar técnico e acolhedor para que a alimentação dialogue com a sua vida real.',
+      eyebrow: 'Nutricionista da SOP e SOMP',
+      heading: 'Cuidado nutricional para mulheres com SOP que querem viver com mais leveza',
+      lead:
+        'Yajaira Correa é nutricionista e ajuda mulheres com SOP a emagrecer e a controlar o açúcar no sangue com um plano alimentar que cabe na rotina real.',
       paragraphs: [
-        'O trabalho de Marina Duarte parte do entendimento de que cada pessoa carrega uma rotina única de horários, responsabilidades, treinos e preferências à mesa. O cuidado individualizado começa por escutar esse contexto antes de qualquer prescrição.',
-        'Mais do que seguir listas rígidas, a proposta busca construir uma relação mais tranquila, consciente e sustentável com a comida — unindo atenção clínica às demandas práticas do dia a dia.',
+        'A SOP muda a fome, o sono, o humor e o peso. Por isso o acompanhamento começa com escuta e com um plano feito para a sua história, e não com uma dieta pronta igual para todo mundo.',
+        'O trabalho é online e contínuo. Você tem consultas por videochamada, ajustes no plano conforme a sua evolução e apoio pelo WhatsApp entre as consultas.',
       ],
       pillars: [
         {
-          label: 'Escuta individualizada',
-          description: 'Atenção ao histórico alimentar, rotina de descanso, sinais do corpo e preferências.',
+          label: 'Escuta',
+          description: 'Cada mulher com SOP vive sintomas diferentes e o plano começa por entender a sua rotina.',
         },
         {
-          label: 'Possibilidade prática',
-          description: 'Caminhos pensados para funcionar em casa, no trabalho e na prática esportiva.',
+          label: 'Plano real',
+          description: 'Um plano alimentar que cabe na sua vida e que você consegue manter sem radicalismo.',
         },
         {
-          label: 'Relação com a comida',
-          description: 'Orientação equilibrada, sem extremismos e com clareza para escolher com autonomia.',
+          label: 'Acompanhamento',
+          description: 'Ajustes ao longo do caminho com retorno e acompanhamento contínuo.',
         },
       ],
     },
     portrait: {
-      src: portraitMarinaImg,
-      alt: 'Retrato vertical ilustrativo da personagem demonstrativa Marina Duarte em ambiente claro de consultório.',
-      objectPosition: '50% 18%',
-      caption: 'Imagem ilustrativa da personagem demonstrativa Marina Duarte.',
+      src: retratoYajairaImg,
+      alt: 'Retrato da nutricionista Yajaira Correa',
+      objectPosition: '50% 50%',
+      caption: 'Yajaira Correa • Nutricionista da SOP e SOMP • CRN2 16855',
     },
   },
   brand: {
     logo: {
-      wordmark: 'Marina Duarte',
-      monogram: 'MD',
-      descriptor: 'Nutricionista Clínica e Esportiva',
-    },
-    colors: {
-      warmWhite: '#F7F5EF',
-      deepGreen: '#183D32',
-      supportSand: '#B6A58A',
-      darkText: '#202A25',
-      lightGreen: '#E6EDE6',
-    },
-    fonts: {
-      serif: '"Cormorant Garamond", Georgia, serif',
-      sans: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+      wordmark: 'Yajaira Correa',
+      monogram: 'YC',
+      descriptor: 'Nutrição para SOP e SOMP',
     },
   },
+  nav: [
+    { label: 'Quem é Yajaira', href: '#apresentacao', sectionKey: 'presentation' },
+    { label: 'Atendimento', href: '#areas', sectionKey: 'areas' },
+    { label: 'Como funciona', href: '#como-funciona', sectionKey: 'steps' },
+    { label: 'Planos', href: '#planos', sectionKey: 'plans' },
+    { label: 'Dúvidas', href: '#duvidas', sectionKey: 'faq' },
+    { label: 'Contato', href: '#contato' },
+  ],
   hero: {
-    identification: 'Marina Duarte • Nutricionista Clínica e Esportiva',
-    headline: 'Uma alimentação que faz sentido para a sua vida.',
+    identification: 'Yajaira Correa • Nutricionista da SOP e SOMP',
+    headline: 'Emagrecer com SOP sem passar fome e sem dieta maluca',
     subheadline:
-      'Acompanhamento nutricional personalizado para cuidar da sua saúde, respeitando sua rotina e seus objetivos.',
-    primaryCta: {
-      label: 'Agendar minha consulta',
-      href: '#pre-contato',
-    },
-    secondaryCta: {
-      label: 'Conheça o acompanhamento',
-      href: '#etapas',
+      'Acompanhamento nutricional online para mulheres com SOP que querem emagrecer, controlar o açúcar no sangue e viver com mais energia e leveza.',
+    ctaPrimaryLabel: 'Quero conversar no WhatsApp',
+    ctaSecondaryLabel: 'Ver o acompanhamento',
+    trustItems: ['Atendimento 100% online', 'Plano feito para a sua rotina', 'CRN2 16855'],
+    covers: {
+      desktopSrc: retratoYajairaImg,
+      mobileSrc: retratoYajairaImg,
+      objectPosition: '50% 35%',
     },
     videos: {
       enabled: true,
-      concept:
-        'Vídeo realista de atendimento nutricional, escuta e planejamento alimentar em consultório.',
       desktop: {
-        mp4Url: './assets/aistudio/V_deo_Tecnologia_Desktop_16_9_-_30s_5884b30e.mp4',
-        webmUrl: '',
+        mp4Url: './assets/aistudio/hero_video_16x9_1796673701945.mp4',
         aspectRatio: '16:9',
       },
       mobile: {
-        mp4Url: './assets/aistudio/V_deo_Tecnologia_Mobile_9_16_-_30s_be8c06fd.mp4',
-        webmUrl: '',
+        mp4Url: './assets/aistudio/hero_video_vertical_1796673702111.mp4',
         aspectRatio: '9:16',
       },
     },
-    covers: {
-      desktopSrc: heroCoverDesktopImg,
-      desktopAlt:
-        'Imagem ilustrativa de Marina Duarte em mesa de atendimento nutricional iluminada por luz natural.',
-      mobileSrc: heroCoverMobileImg,
-      mobileAlt:
-        'Retrato vertical ilustrativo de Marina Duarte em ambiente acolhedor de atendimento.',
-    },
-    framing: {
-      desktopObjectPosition: '50% 45%',
-      mobileObjectPosition: '50% 35%',
-    },
   },
-  content: {
-    areas: {
-      eyebrow: 'Áreas de atuação',
-      title: 'Frentes de cuidado pensadas para diferentes momentos.',
-      subtitle:
-        'Selecione uma área para conhecer o foco das orientações e como o planejamento se adapta a cada demanda.',
-      items: [
-        {
-          id: 'nutricao-clinica',
-          number: '01',
-          title: 'Nutrição clínica',
-          shortDescription:
-            'Cuidado alimentar direcionado ao equilíbrio do organismo, exames e saúde cotidiana.',
-          details:
-            'Avaliação cuidadosa de sintomas, histórico familiar, marcadores laboratoriais e hábitos diários para estruturar orientações alimentares compatíveis com a promoção da saúde e bem-estar geral.',
-          focusPoints: [
-            'Leitura integrada do contexto clínico e alimentar',
-            'Ajustes graduais respeitando tolerâncias individuais',
-            'Atenção à qualidade nutricional das refeições',
-          ],
-          image: {
-            src: areaClinicaImg,
-            alt: 'Caderno de anotações, xícara de chá e ramos de oliveira sobre mesa clara sob luz da manhã.',
-            objectPosition: '50% 50%',
-          },
-        },
-        {
-          id: 'nutricao-esportiva',
-          number: '02',
-          title: 'Nutrição esportiva',
-          shortDescription:
-            'Estratégia de energia, hidratação e recuperação alinhada à sua modalidade e rotina de treinos.',
-          details:
-            'Organização da alimentação antes, durante e após as sessões de exercício para apoiar disposição, constância e recuperação física de praticantes recreativos ou regulares.',
-          focusPoints: [
-            'Distribuição energética de acordo com os horários de treino',
-            'Atenção à hidratação e recuperação entre sessões',
-            'Planejamento realista para dias de treino e descanso',
-          ],
-          image: {
-            src: areaEsportivaImg,
-            alt: 'Tigela artesanal com iogurte, frutas frescas, sementes e garrafa de água sobre pedra natural.',
-            objectPosition: '50% 50%',
-          },
-        },
-        {
-          id: 'organizacao-alimentar',
-          number: '03',
-          title: 'Organização alimentar',
-          shortDescription:
-            'Estrutura prática para compras, cardápio da semana e refeições fora de casa sem rigidez.',
-          details:
-            'Construção de combinações simples, listas de equivalências e estratégias de preparo que tornam possível manter constância mesmo em semanas corridas ou viagens.',
-          focusPoints: [
-            'Listas de substituições claras para variar sem complicação',
-            'Roteiro prático para compras e pré-preparo semanal',
-            'Flexibilidade para compromissos sociais e trabalho',
-          ],
-          image: {
-            src: areaOrganizacaoImg,
-            alt: 'Ingredientes frescos em tigelas de cerâmica com ervas aromáticas e linho sobre mesa iluminada.',
-            objectPosition: '50% 50%',
-          },
-        },
-      ],
-    },
-    steps: {
-      eyebrow: 'Como funciona',
-      title: 'Quatro etapas que organizam todo o acompanhamento.',
-      subtitle:
-        'Um processo transparente, conduzido com calma para que você entenda o porquê de cada escolha desde o início.',
-      items: [
-        {
-          step: '01',
-          title: 'Primeiro contato',
-          description:
-            'Alinhamento inicial pelo pré-contato para entender seu objetivo, preferência de formato e disponibilidade de horário.',
-        },
-        {
-          step: '02',
-          title: 'Consulta e compreensão da rotina',
-          description:
-            'Conversa atenta sobre hábitos, horários de refeições, prática física, preferências e histórico clínico.',
-        },
-        {
-          step: '03',
-          title: 'Planejamento alimentar',
-          description:
-            'Elaboração de um plano individualizado com opções factíveis, equivalências e orientações diretas ao seu dia a dia.',
-        },
-        {
-          step: '04',
-          title: 'Acompanhamento e ajustes',
-          description:
-            'Revisão periódica para avaliar como o plano funcionou na prática e recalibrar o que for necessário.',
-        },
-      ],
-    },
-    differentials: {
-      eyebrow: 'Diferenciais',
-      title: 'Cuidado próximo, sem fórmulas prontas.',
-      subtitle:
-        'Cada decisão dentro da consulta prioriza viabilidade e respeito ao seu momento atual.',
-      image: {
-        src: diferenciaisImg,
-        alt: 'Refeição natural colorida servida em prato de cerâmica sobre pedra clara sob luz suave.',
-        objectPosition: '50% 50%',
+  areas: {
+    eyebrow: 'Atendimento',
+    title: 'Atenção especializada para quem vive com SOP',
+    subtitle: 'Um plano alimentar feito para a sua rotina e para os seus sintomas, com acompanhamento próximo do começo ao fim.',
+    items: [
+      {
+        id: 'sop-somp',
+        title: 'SOP e SOMP',
+        description:
+          'Cuidado nutricional para aliviar os sintomas da SOP e apoiar o equilíbrio hormonal com comida de verdade e rotina possível.',
+        bullets: [
+          'Atenção aos sinais da SOP no dia a dia',
+          'Estratégias para controlar a fome e a vontade de doce',
+          'Plano alimentar que respeita a sua rotina',
+        ],
+        image: areaClinicaImg,
+        imageAlt: 'Mesa com chá e caderno de anotações em ambiente claro e acolhedor',
       },
-      items: [
-        {
-          number: '01',
-          title: 'Planejamento que considera a rotina',
-          description:
-            'Horários de deslocamento, refeições em família, treinos e preferências reais guiam a estrutura do plano desde o primeiro rascunho.',
-        },
-        {
-          number: '02',
-          title: 'Orientações claras e aplicáveis',
-          description:
-            'Em vez de recomendações abstratas, você recebe exemplos concretos de combinações e trocas simples para o cotidiano.',
-        },
-        {
-          number: '03',
-          title: 'Acompanhamento individualizado',
-          description:
-            'Os encontros observam como você se adapta às mudanças propostas, ajustando o caminho no ritmo possível para você.',
-        },
-      ],
-    },
-    modalities: {
-      eyebrow: 'Atendimento',
-      title: 'Presencial e online, adaptados ao seu dia.',
-      subtitle:
-        'Duas formas de atendimento configuráveis para acompanhar a sua preferência de deslocamento e agenda.',
-      items: [
-        {
-          id: 'presencial',
-          enabled: true,
-          label: 'Encontro em consultório',
-          title: 'Atendimento presencial',
-          description:
-            'Consulta realizada pessoalmente em ambiente acolhedor e reservado, permitindo conversa aprofundada e acompanhamento presencial conforme a necessidade.',
-          ctaLabel: 'Tenho interesse no presencial',
-          image: {
-            src: modalidadePresencialImg,
-            alt: 'Imagem ilustrativa de sala acolhedora preparada para atendimento nutricional presencial.',
-            objectPosition: '50% 45%',
-          },
-        },
-        {
-          id: 'online',
-          enabled: true,
-          label: 'Videochamada de onde estiver',
-          title: 'Atendimento online',
-          description:
-            'Encontro por vídeo com a mesma escuta clínica e atenção à rotina, ideal para quem busca praticidade sem abrir mão de um plano individualizado.',
-          ctaLabel: 'Tenho interesse no online',
-          image: {
-            src: modalidadeOnlineImg,
-            alt: 'Imagem ilustrativa de mesa organizada com notebook e caderno para atendimento nutricional online.',
-            objectPosition: '50% 50%',
-          },
-        },
-      ],
-    },
-    plans: {
-      eyebrow: 'Planos de acompanhamento',
-      title: 'Três formatos para o seu momento de cuidado.',
-      subtitle:
-        'Compare o que está incluído em cada etapa — do planejamento inicial ao suporte continuado.',
-      illustrativeNote:
-        'Valores, nomenclaturas e benefícios exibidos em caráter ilustrativo para demonstração, totalmente configuráveis conforme cada atendimento.',
-      featureCatalog: [
-        {
-          id: 'avaliacao-completa',
-          label: 'Consulta detalhada de rotina, saúde e objetivos',
-        },
-        {
-          id: 'plano-individualizado',
-          label: 'Plano alimentar individualizado com substituições',
-        },
-        {
-          id: 'guia-organizacao',
-          label: 'Guia prático de compras e organização semanal',
-        },
-        {
-          id: 'material-digital',
-          label: 'Material digital de apoio após a consulta',
-        },
-        {
-          id: 'retorno-ajustes',
-          label: 'Consultas de retorno para revisão e ajustes',
-        },
-        {
-          id: 'canal-duvidas',
-          label: 'Canal de dúvidas entre consultas em dias úteis',
-        },
-        {
-          id: 'estrategia-treinos',
-          label: 'Estratégia nutricional periódica alinhada aos treinos',
-        },
-        {
-          id: 'readequacoes-ciclo',
-          label: 'Readequações contínuas ao longo de todo o ciclo',
-        },
-      ],
-      items: [
-        {
-          id: 'acompanhamento-inicial',
-          name: 'Acompanhamento Inicial',
-          purpose: 'Ponto de partida',
-          price: 'R$ 290',
-          priceNote: 'Valor ilustrativo · consulta única',
-          description:
-            'Indicado para mapear sua rotina atual, estruturar as primeiras escolhas e sair com um planejamento claro e aplicável.',
-          includedFeatureIds: [
-            'avaliacao-completa',
-            'plano-individualizado',
-            'guia-organizacao',
-            'material-digital',
-          ],
-          ctaLabel: 'Escolher plano Inicial',
-        },
-        {
-          id: 'acompanhamento-intermediario',
-          name: 'Acompanhamento Intermediário',
-          purpose: 'Consolidação prática',
-          price: 'R$ 690',
-          priceNote: 'Valor ilustrativo · ciclo bimestral',
-          description:
-            'Pensado para acompanhar sua adaptação ao plano inicial, revisar dificuldades do cotidiano e calibrar estratégias.',
-          includedFeatureIds: [
-            'avaliacao-completa',
-            'plano-individualizado',
-            'guia-organizacao',
-            'material-digital',
-            'retorno-ajustes',
-            'canal-duvidas',
-          ],
-          ctaLabel: 'Escolher plano Intermediário',
-        },
-        {
-          id: 'acompanhamento-avancado',
-          name: 'Acompanhamento Avançado',
-          purpose: 'Suporte completo em ciclos',
-          price: 'R$ 1.190',
-          priceNote: 'Valor ilustrativo · ciclo trimestral',
-          description:
-            'Voltado a quem busca evolução contínua, ajustes recorrentes de rotina ou treinos e suporte próximo em todas as fases.',
-          highlight: true,
-          includedFeatureIds: [
-            'avaliacao-completa',
-            'plano-individualizado',
-            'guia-organizacao',
-            'material-digital',
-            'retorno-ajustes',
-            'canal-duvidas',
-            'estrategia-treinos',
-            'readequacoes-ciclo',
-          ],
-          ctaLabel: 'Escolher plano Avançado',
-        },
-      ],
-    },
-    testimonials: {
-      eyebrow: 'Depoimentos',
-      title: 'Relatos de pacientes',
-      subtitle:
-        'Espaço reservado para depoimentos reais e devidamente autorizados.',
-      items: [],
-    },
-    preContact: {
-      eyebrow: 'Pré-contato',
-      title: 'Prepare seu pedido de agendamento em três passos.',
-      subtitle:
-        'Responda às três perguntas rápidas para organizar sua mensagem antes de conversar.',
-      stepTitles: [
-        'Qual é o principal objetivo do contato?',
-        'Qual modalidade você prefere?',
-        'Qual é o melhor período para retorno?',
-      ],
-      objectives: [
-        'Nutrição clínica',
-        'Nutrição esportiva',
-        'Organização alimentar',
-        'Outro objetivo',
-      ],
-      modalityOptions: [
-        'Atendimento presencial',
-        'Atendimento online',
-        'Ainda estou avaliando',
-      ],
-      periodOptions: ['Manhã', 'Tarde', 'Início da noite'],
-      demoNotice:
-        'Modo demonstrativo ativo: a mensagem abaixo é uma prévia ilustrativa e nenhuma informação é enviada.',
-      labels: {
-        back: 'Voltar',
-        next: 'Avançar',
-        finish: 'Ver mensagem organizada',
-        edit: 'Alterar escolhas',
-        copy: 'Copiar prévia',
-        copied: 'Prévia copiada',
-        whatsapp: 'Abrir no WhatsApp',
-        nameLabel: 'Seu nome (opcional)',
-        namePlaceholder: 'Como gostaria de ser chamado(a)',
-        notesLabel: 'Algo breve que queira acrescentar (opcional)',
-        notesPlaceholder: 'Ex.: preferência por determinado dia da semana.',
-        planPrefix: 'Modalidade consultada',
+      {
+        id: 'emagrecimento-sop',
+        title: 'Emagrecimento com SOP',
+        description:
+          'Emagrecimento com método e sem radicalismo para mulheres com SOP que já tentaram de tudo e não querem mais recomeçar do zero.',
+        bullets: [
+          'Meta realista para o seu corpo e a sua rotina',
+          'Ajustes semanais conforme a sua evolução',
+          'Apoio para manter o resultado no longo prazo',
+        ],
+        image: areaEsportivaImg,
+        imageAlt: 'Tigela de iogurte com frutas e sementes sobre uma mesa de madeira',
       },
-    },
-    faq: {
-      eyebrow: 'Dúvidas frequentes',
-      title: 'Perguntas sobre o atendimento.',
-      subtitle:
-        'Esclarecimentos diretos sobre o funcionamento da consulta, o formato online e a organização inicial.',
-      items: [
-        {
-          question: 'Como funciona a primeira consulta?',
-          answer:
-            'O encontro começa com uma conversa detalhada sobre sua rotina, preferências alimentares, horários, histórico de saúde e prática de exercícios. A partir dessa escuta, construímos juntos um planejamento compatível com a sua realidade.',
-        },
-        {
-          question: 'Como acontece o atendimento online?',
-          answer:
-            'A consulta é realizada por videochamada em horário reservado, com o mesmo tempo de escuta e cuidado do atendimento presencial. Todo o material de orientação é compartilhado em formato digital de fácil leitura.',
-        },
-        {
-          question: 'Preciso seguir um cardápio fechado todos os dias?',
-          answer:
-            'Não. A proposta prioriza combinações flexíveis e listas de substituições claras, para que você saiba adaptar refeições em dias atípicos, compromissos fora de casa ou variações de rotina.',
-        },
-        {
-          question: 'Como solicito o agendamento de um horário?',
-          answer:
-            'Você pode usar o fluxo de pré-contato nesta página para organizar seu objetivo, preferência de modalidade e melhor período, facilitando a confirmação dos horários disponíveis.',
-        },
-      ],
-    },
-    finalCta: {
-      eyebrow: 'Próximo passo',
-      title: 'Quer conversar sobre o seu momento e conhecer o acompanhamento?',
-      subtitle:
-        'Organize seu contato inicial de forma simples para alinhar modalidade e disponibilidade de agenda.',
-      ctaLabel: 'Agendar minha consulta',
-      href: '#pre-contato',
-    },
+      {
+        id: 'organizacao-alimentar',
+        title: 'Organização alimentar',
+        description:
+          'Uma rotina alimentar simples e organizada para você comer bem sem passar horas na cozinha e sem depender de delivery todos os dias.',
+        bullets: [
+          'Cardápio prático para a semana inteira',
+          'Lista de compras e preparo simplificado',
+          'Refeições rápidas para dias corridos',
+        ],
+        image: areaOrganizacaoImg,
+        imageAlt: 'Ingredientes frescos organizados sobre uma mesa de madeira',
+      },
+    ],
   },
-  contact: {
-    whatsapp: {
-      number: '',
-      display: 'WhatsApp configurável para atendimento',
-      defaultMessage:
-        'Olá, gostaria de consultar informações sobre agendamento nutricional.',
-      baseUrl: '',
+  steps: {
+    eyebrow: 'Como funciona',
+    title: 'Comece o acompanhamento em 3 passos simples',
+    subtitle: 'Você não precisa se preparar. Basta falar com Yajaira Correa no WhatsApp.',
+    items: [
+      {
+        title: 'Conversa inicial',
+        description: 'Agendamento de uma conversa inicial para conhecer sua história, sua rotina e seus objetivos.',
+      },
+      {
+        title: 'Plano personalizado',
+        description: 'Montagem de um plano alimentar feito para a sua rotina e para os seus sintomas da SOP.',
+      },
+      {
+        title: 'Acompanhamento',
+        description: 'Consultas de retorno para ajustar o plano conforme a sua evolução e manter o resultado.',
+      },
+    ],
+  },
+  differentials: {
+    eyebrow: 'Diferenciais',
+    title: 'Por que acompanhar com Yajaira Correa',
+    subtitle: 'Um acompanhamento próximo, com método e sem promessas milagrosas.',
+    image: diferenciaisImg,
+    imageAlt: 'Mesa com alimentos frescos e caderno de planejamento alimentar',
+    items: [
+      {
+        title: 'Escuta de verdade',
+        description: 'Antes de qualquer plano, Yajaira Correa escuta a sua história, os seus sintomas e a sua rotina.',
+      },
+      {
+        title: 'Plano sem radicalismo',
+        description: 'Nada de dieta maluca ou proibição total. O plano é feito para a sua vida real e cabe no seu dia a dia.',
+      },
+      {
+        title: 'Acompanhamento contínuo',
+        description: 'Você não fica sozinha depois da primeira consulta. Os ajustes acontecem ao longo do acompanhamento.',
+      },
+      {
+        title: 'Foco em SOP e SOMP',
+        description: 'Um olhar especializado para mulheres com SOP que querem emagrecer e viver com mais energia.',
+      },
+    ],
+  },
+  modalities: {
+    eyebrow: 'Modalidades',
+    title: 'Atendimento online, onde você estiver',
+    subtitle: 'A consulta online tem a mesma atenção de um atendimento presencial e o acompanhamento continua entre as consultas.',
+    items: [
+      {
+        id: 'presencial',
+        enabled: false,
+        title: 'Atendimento presencial',
+        description: 'Consulta presencial com foco no cuidado nutricional e na rotina alimentar.',
+        image: modalidadePresencialImg,
+        imageAlt: 'Detalhe de um espaço de consulta claro e acolhedor',
+      },
+      {
+        id: 'online',
+        enabled: true,
+        title: 'Atendimento Online',
+        description: 'Consulta por videochamada, com a mesma atenção de um atendimento presencial e acompanhamento entre as consultas.',
+        image: modalidadeOnlineImg,
+        imageAlt: 'Mesa com notebook e alimentos frescos em um ambiente de consulta online',
+      },
+    ],
+  },
+  plans: {
+    eyebrow: 'Planos',
+    title: 'Escolha o acompanhamento ideal para você',
+    subtitle: 'Os valores abaixo são ilustrativos e serão confirmados com Yajaira Correa no primeiro contato.',
+    priceNote: 'Valores ilustrativos e sujeitos a confirmação no primeiro contato.',
+    items: [
+      {
+        id: 'acompanhamento-inicial',
+        name: 'Acompanhamento Inicial',
+        price: 'R$ 290',
+        priceNote: 'por consulta',
+        features: [
+          'Primeira consulta online completa',
+          'Plano alimentar personalizado para SOP',
+          'Retorno em até 30 dias',
+        ],
+      },
+      {
+        id: 'acompanhamento-continuo',
+        name: 'Acompanhamento Contínuo',
+        price: 'R$ 690',
+        priceNote: 'por trimestre',
+        monthlyEquivalent: 'R$ 173 por mês',
+        badge: 'Mais escolhido',
+        features: [
+          'Consultas online mensais',
+          'Ajustes do plano conforme a evolução',
+          'Suporte pelo WhatsApp entre consultas',
+        ],
+      },
+      {
+        id: 'acompanhamento-completo',
+        name: 'Acompanhamento Completo',
+        price: 'R$ 1.190',
+        priceNote: 'por trimestre',
+        monthlyEquivalent: 'R$ 298 por mês',
+        features: [
+          'Consultas online quinzenais',
+          'Plano alimentar e rotina organizados',
+          'Acompanhamento próximo por 3 meses',
+        ],
+      },
+    ],
+  },
+  testimonials: {
+    eyebrow: 'Depoimentos',
+    title: 'Quem já acompanhou com Yajaira Correa',
+    subtitle: 'Relatos de pacientes acompanhadas com Yajaira Correa.',
+    items: [],
+  },
+  preContact: {
+    eyebrow: 'Agendamento',
+    title: 'Em que Yajaira Correa pode ajudar?',
+    subtitle: 'Responda 3 perguntas rápidas e fale com Yajaira Correa no WhatsApp com tudo pronto.',
+    stepTitles: [
+      'Qual é o principal objetivo do contato?',
+      'Qual modalidade você prefere?',
+      'Qual é o melhor período para você?',
+    ],
+    stepLabels: ['Objetivo', 'Modalidade', 'Período'],
+    objectives: [
+      'Emagrecer com SOP',
+      'Controlar o açúcar no sangue',
+      'Organizar minha alimentação',
+      'Outro objetivo',
+    ],
+    modalityOptions: ['Atendimento online', 'Ainda estou avaliando'],
+    periodOptions: ['Ainda hoje', 'Esta semana', 'Próxima semana', 'Ainda não sei'],
+    formLabels: {
+      name: 'Seu nome (opcional)',
+      whatsapp: 'Seu WhatsApp (opcional)',
+      notes: 'Observações (opcional)',
     },
-    instagram: {
-      handle: 'Perfil configurável no Instagram',
-      url: '',
-    },
-    email: {
-      address: 'contato@exemplo-demonstrativo.br',
-      mailto: 'mailto:contato@exemplo-demonstrativo.br',
-    },
-    hours: 'Horários de atendimento configuráveis',
+    planPrefix: 'Modalidade consultada',
+    objectivePrefix: 'Objetivo',
+    backLabel: 'Voltar',
+    submitLabel: 'Falar com Yajaira Correa no WhatsApp',
+    note: 'Ao enviar, o WhatsApp abrirá com a sua mensagem. Para obter valores e horários atualizados, confirme com Yajaira Correa na conversa.',
+  },
+  faq: {
+    eyebrow: 'Dúvidas',
+    title: 'Perguntas frequentes',
+    subtitle: 'Veja as respostas para as dúvidas mais comuns sobre o acompanhamento.',
+    items: [
+      {
+        question: 'Como funciona a primeira consulta?',
+        answer:
+          'A primeira consulta é online e começa com uma conversa sobre a sua história, os seus sintomas e a sua rotina. Depois, Yajaira Correa monta um plano alimentar feito para você e define os próximos passos do acompanhamento.',
+      },
+      {
+        question: 'O acompanhamento ajuda quem tem SOP e quer emagrecer?',
+        answer:
+          'Sim. O acompanhamento é pensado para mulheres com SOP que querem emagrecer sem radicalismo, com um plano que respeita o seu corpo, a sua rotina e os seus sintomas.',
+      },
+      {
+        question: 'Como acontece o atendimento online?',
+        answer:
+          'As consultas acontecem por videochamada e o acompanhamento continua pelo WhatsApp entre as consultas. Você recebe o plano alimentar e os materiais de apoio para seguir no seu ritmo.',
+      },
+      {
+        question: 'Como solicito o agendamento de um horário?',
+        answer:
+          'Use o botão de WhatsApp desta página para falar com Yajaira Correa. Para obter valores e horários atualizados, envie uma mensagem com o seu objetivo e o melhor período para você.',
+      },
+    ],
   },
   location: {
     eyebrow: 'Localização',
-    title: 'Espaço de atendimento presencial.',
-    subtitle:
-      'Estrutura preparada para exibir endereço completo, fotografia do local, mapa interativo e links de rota quando configurados.',
+    title: 'Onde acontece o atendimento',
+    subtitle: 'Confira as informações do atendimento online com Yajaira Correa.',
+    image: localizacaoAmbienteImg,
+    imageAlt: 'Espaço de consulta iluminado e acolhedor',
     addressConfirmed: false,
-    demoTitle: 'Localização demonstrativa — endereço configurável',
-    demoSubtitle:
-      'No ambiente demonstrativo, nenhum endereço real é atribuído. Ao personalizar este modelo, insira aqui o endereço confirmado do consultório para ativar o mapa e as rotas.',
-    demoMapLabel:
-      'Mapa interativo do Google Maps (visualização regional demonstrativa até a confirmação do endereço)',
-    clinicName: '',
-    address: {
-      street: '',
-      complement: '',
-      cityState: '',
-      zipCode: '',
-    },
-    reference: '',
-    image: {
-      src: localizacaoAmbienteImg,
-      alt: 'Imagem ilustrativa de recepção tranquila com parede verde profunda, madeira clara e iluminação natural.',
-      caption: 'Fotografia ilustrativa de ambientação.',
-    },
-    map: {
-      center: null,
-      zoom: 16,
-      demoCenter: { lat: -14.235, lng: -51.9253 },
-      demoZoom: 4,
-      mapId: 'DEMO_MAP_ID',
-    },
-    routeLinks: [
-      {
-        id: 'google-maps',
-        label: 'Google Maps',
-        url: '',
-      },
-      {
-        id: 'waze',
-        label: 'Waze',
-        url: '',
-      },
+    demoNotice: 'Local e endereço a confirmar com Yajaira Correa no primeiro contato.',
+    mapUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=-46.69%2C-23.58%2C-46.62%2C-23.54&layer=mapnik&marker=-23.56%2C-46.655',
+    info: [
+      { label: 'Endereço', value: 'A confirmar no primeiro contato' },
+      { label: 'Atendimento', value: 'Online, por videochamada' },
+      { label: 'Região', value: 'Atendimento para todo o Brasil' },
     ],
   },
-  settings: {
-    demoMode: true,
-    demoNotice: 'Projeto demonstrativo. Profissional e conteúdo ilustrativos.',
-    demoActionNotices: {
-      whatsapp:
-        'Modo demonstrativo: nenhum número real foi vinculado. Quando configurado, este botão abrirá o WhatsApp com a mensagem contextual.',
-      instagram:
-        'Modo demonstrativo: nenhum perfil real foi vinculado. Quando configurado, este botão abrirá o Instagram da profissional.',
-      maps:
-        'Modo demonstrativo: nenhum endereço real foi configurado. Ao informar o endereço do consultório, Google Maps e Waze apontarão para a rota confirmada.',
+  finalCta: {
+    heading: 'Pronta para viver com mais leveza com SOP?',
+    subheading: 'Fale com Yajaira Correa no WhatsApp e comece o acompanhamento nutricional feito para você.',
+    ctaLabel: 'Quero conversar no WhatsApp',
+  },
+  footer: {
+    contactSummary:
+      'Atendimento online para mulheres com SOP e SOMP. Para obter valores, horários e outras informações atualizadas, fale com Yajaira Correa pelo WhatsApp.',
+    legal:
+      'Atendimento online. Valores ilustrativos e sujeitos a confirmação no primeiro contato. Conteúdo publicado em 09/12/2026.',
+  },
+  contact: {
+    whatsapp: {
+      number: '5554991805051',
+      display: '(54) 99180-5051',
+      defaultMessage: 'Olá Yajaira, gostaria de conversar sobre o acompanhamento nutricional para SOP.',
     },
-    headerCtaLabel: 'Agendar consulta',
-    navigation: [
-      { label: 'Sobre', href: '#apresentacao', sectionKey: 'presentation' },
-      { label: 'Acompanhamento', href: '#etapas', sectionKey: 'steps' },
-      { label: 'Atendimento', href: '#modalidades', sectionKey: 'modalities' },
-      { label: 'Contato', href: '#pre-contato', sectionKey: 'preContact' },
-    ],
+    instagram: {
+      handle: '@nutricionistadasop',
+      url: 'https://www.instagram.com/nutricionistadasop/',
+    },
+    email: {
+      address: '',
+      mailto: '',
+    },
+    hours: 'Horários a combinar pelo WhatsApp',
+  },
+  settings: {
+    demoMode: false,
+    demoNotice: 'Prévia do site de Yajaira Correa, nutricionista da SOP e SOMP.',
+    demoActionNotice: 'Para agendar, fale com Yajaira Correa pelo WhatsApp.',
     sections: {
       presentation: true,
       areas: true,
@@ -845,7 +585,7 @@ export const siteConfig: SiteConfig = {
       testimonials: false,
       preContact: true,
       faq: true,
-      location: true,
+      location: false,
       finalCta: true,
     },
   },
