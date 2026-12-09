@@ -86,15 +86,11 @@ export function Rodape() {
                 )}
               </li>
 
-              <li>
-                <a
-                  href={contact.email.mailto}
+              {contact.email.address ? (<li><a href={contact.email.mailto}
                   className="inline-flex items-center gap-2.5 hover:text-canvas transition-colors"
-                >
+>
                   <Mail className="w-4 h-4 shrink-0" />
-                  <span>{contact.email.address}</span>
-                </a>
-              </li>
+                  <span>{contact.email.address}</span></a></li>) : null}
 
               <li>
                 {liveInstagramUrl ? (
