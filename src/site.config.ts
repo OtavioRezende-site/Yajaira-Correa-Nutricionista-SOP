@@ -567,8 +567,8 @@ export const siteConfig: SiteConfig = {
     plans: {
       eyebrow: 'Planos de acompanhamento',
       title: 'Escolha o acompanhamento ideal para você',
-      subtitle: 'Os valores abaixo são ilustrativos e serão confirmados com Yajaira Correa no primeiro contato.',
-      illustrativeNote: 'Valores ilustrativos e sujeitos a confirmação no primeiro contato.',
+      subtitle: 'Os detalhes de cada acompanhamento serão confirmados com Yajaira Correa no primeiro contato.',
+      illustrativeNote: '',
       featureCatalog: [
         { id: 'avaliacao-completa', label: 'Consulta detalhada de rotina, saúde e objetivos' },
         { id: 'plano-individualizado', label: 'Plano alimentar individualizado para SOP com substituições' },
@@ -582,8 +582,8 @@ export const siteConfig: SiteConfig = {
           id: 'acompanhamento-inicial',
           name: 'Acompanhamento Inicial',
           purpose: 'Ponto de partida',
-          price: 'R$ 290',
-          priceNote: 'Valor ilustrativo · consulta única',
+          price: '',
+          priceNote: 'consulta única',
           description:
             'Indicado para mapear sua rotina atual, estruturar as primeiras escolhas e sair com um planejamento claro e aplicável.',
           includedFeatureIds: [
@@ -598,8 +598,8 @@ export const siteConfig: SiteConfig = {
           id: 'acompanhamento-continuo',
           name: 'Acompanhamento Contínuo',
           purpose: 'Acompanhamento contínuo',
-          price: 'R$ 690',
-          priceNote: 'Valor ilustrativo · ciclo trimestral',
+          price: '',
+          priceNote: 'ciclo trimestral',
           description:
             'Pensado para acompanhar sua adaptação ao plano inicial, revisar dificuldades do cotidiano e calibrar estratégias.',
           highlight: true,
@@ -617,8 +617,8 @@ export const siteConfig: SiteConfig = {
           id: 'acompanhamento-completo',
           name: 'Acompanhamento Completo',
           purpose: 'Suporte próximo por 3 meses',
-          price: 'R$ 1.190',
-          priceNote: 'Valor ilustrativo · ciclo trimestral',
+          price: '',
+          priceNote: 'ciclo trimestral',
           description:
             'Voltado a quem busca evolução contínua, ajustes recorrentes de rotina e suporte próximo em todas as fases.',
           includedFeatureIds: [
@@ -779,7 +779,7 @@ export const siteConfig: SiteConfig = {
       steps: true,
       differentials: true,
       modalities: true,
-      plans: true,
+      plans: false,
       testimonials: false,
       preContact: true,
       faq: true,
