@@ -100,11 +100,11 @@ export function PreContato({
 
             <div className="pt-7 border-t border-canvas/15 space-y-3 text-sm text-sage/82">
               <p>
-                <span className="text-sand">Atendimento:</span>{' '}
+                <span className="text-sand">Atendimento</span>{' '}
                 {contact.hours}
               </p>
               <p>
-                <span className="text-sand">WhatsApp:</span>{' '}
+                <span className="text-sand">WhatsApp</span>{' '}
                 {contact.whatsapp.display}
               </p>
               {contact.email.address ? (<p>
