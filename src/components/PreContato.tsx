@@ -107,7 +107,7 @@ export function PreContato({
                 <span className="text-sand">WhatsApp:</span>{' '}
                 {contact.whatsapp.display}
               </p>
-              <p>
+              {contact.email.address ? (<p>
                 <span className="text-sand">E-mail:</span>{' '}
                 <a
                   href={contact.email.mailto}
@@ -115,7 +115,7 @@ export function PreContato({
                 >
                   {contact.email.address}
                 </a>
-              </p>
+              </p>) : null}
             </div>
           </Reveal>
 
